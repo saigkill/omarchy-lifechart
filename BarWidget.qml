@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -55,9 +56,9 @@ BarWidget {
 
   readonly property color warningColor: "#c9a227"
   readonly property color stateColor: loadError !== ""
-    ? Color.urgent
-    : (view.critical ? Color.urgent
-      : (view.missing ? warningColor : (bar ? bar.barForeground : Color.foreground)))
+    ? Commons.Color.urgent
+    : (view.critical ? Commons.Color.urgent
+      : (view.missing ? warningColor : (bar ? bar.barForeground : Commons.Color.foreground)))
 
   readonly property string tooltipText: loadError !== ""
     ? "Life chart: data file unreadable\n" + loadError
@@ -210,8 +211,8 @@ BarWidget {
     if ("hostWidget" in target) target.hostWidget = root
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  implicitWidth: vertical ? barSize : button.implicitWidth
+  implicitHeight: vertical ? button.implicitHeight : barSize
 
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()

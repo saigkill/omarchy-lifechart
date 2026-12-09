@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -26,7 +27,7 @@ Panel {
   readonly property int period: hostWidget ? hostWidget.defaultPeriod : 30
 
   readonly property color warningColor: "#c9a227"
-  readonly property color contentForeground: bar ? bar.barForeground : Color.foreground
+  readonly property color contentForeground: bar ? bar.barForeground : Commons.Color.foreground
   readonly property color mutedForeground: Qt.darker(contentForeground, 1.5)
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
 
@@ -310,7 +311,7 @@ Panel {
             height: visible ? errorText.implicitHeight + Style.space(14) : 0
             implicitHeight: height
             radius: Style.cornerRadius
-            color: Qt.rgba(Color.urgent.r, Color.urgent.g, Color.urgent.b, 0.14)
+            color: Qt.rgba(Commons.Color.urgent.r, Commons.Color.urgent.g, Commons.Color.urgent.b, 0.14)
 
             Text {
               id: errorText
@@ -318,7 +319,7 @@ Panel {
               anchors.margins: Style.space(7)
               anchors.leftMargin: Style.space(12)
               text: root.hostWidget ? (root.hostWidget.loadError || root.hostWidget.saveError) : ""
-              color: Color.urgent
+              color: Commons.Color.urgent
               font.family: root.contentFontFamily
               font.pixelSize: Style.font.bodySmall
               wrapMode: Text.WordWrap
@@ -547,7 +548,7 @@ Panel {
                 visible: root.pendingDelete
                 text: "Really delete this day"
                 bordered: true
-                foreground: Color.urgent
+                foreground: Commons.Color.urgent
                 fontFamily: root.contentFontFamily
                 onClicked: root.deleteForm()
               }
@@ -565,7 +566,7 @@ Panel {
               visible: root.statusText !== ""
               width: parent.width
               text: root.statusText
-              color: root.statusCritical ? Color.urgent : root.mutedForeground
+              color: root.statusCritical ? Commons.Color.urgent : root.mutedForeground
               font.family: root.contentFontFamily
               font.pixelSize: Style.font.bodySmall
               wrapMode: Text.WordWrap
@@ -575,7 +576,7 @@ Panel {
               visible: root.statusCritical && root.formExists
               text: "Show crisis resources"
               bordered: true
-              foreground: Color.urgent
+              foreground: Commons.Color.urgent
               fontFamily: root.contentFontFamily
               onClicked: root.tab = "help"
             }
@@ -793,7 +794,7 @@ Panel {
               visible: message !== ""
               width: parent.width
               text: message
-              color: failed ? Color.urgent : root.mutedForeground
+              color: failed ? Commons.Color.urgent : root.mutedForeground
               font.family: root.contentFontFamily
               font.pixelSize: Style.font.caption
               wrapMode: Text.WrapAnywhere
@@ -872,7 +873,7 @@ Panel {
               visible: text !== ""
               width: parent.width
               text: root.reminderFormError !== "" ? root.reminderFormError : root.reminderFormStatus
-              color: root.reminderFormError !== "" ? Color.urgent : root.mutedForeground
+              color: root.reminderFormError !== "" ? Commons.Color.urgent : root.mutedForeground
               font.family: root.contentFontFamily
               font.pixelSize: Style.font.caption
               wrapMode: Text.WordWrap
@@ -915,7 +916,7 @@ Panel {
                 height: resourceRow.implicitHeight + Style.space(14)
                 implicitHeight: height
                 radius: Style.cornerRadius
-                color: Style.controlFill(false, false, root.contentForeground, Color.accent)
+                color: Style.controlFill(false, false, root.contentForeground, Commons.Color.accent)
 
                 Row {
                   id: resourceRow
@@ -1128,7 +1129,7 @@ Panel {
       radius: Style.cornerRadius
       color: "transparent"
       border.width: Style.normalBorderWidth
-      border.color: area.activeFocus ? Color.accent : Qt.darker(theme.contentForeground, 2.2)
+      border.color: area.activeFocus ? Commons.Color.accent : Qt.darker(theme.contentForeground, 2.2)
 
       TextArea {
         id: area
